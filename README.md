@@ -29,9 +29,10 @@ flutter pub get
 flutter run
 ```
 
-## Run tests
+## Validate changes
 
 ```sh
+flutter analyze
 flutter test
 ```
 
