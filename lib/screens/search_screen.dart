@@ -32,7 +32,12 @@ class _SearchScreenState extends State<SearchScreen> {
 
   /// Quick suggestions shown before the user types anything.
   static const List<String> _suggestions = [
-    'Chicken', 'Pasta', 'Curry', 'Cake', 'Soup', 'Salmon',
+    'Chicken',
+    'Pasta',
+    'Curry',
+    'Cake',
+    'Soup',
+    'Salmon',
   ];
 
   @override
@@ -120,7 +125,11 @@ class _SearchScreenState extends State<SearchScreen> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(
-                  AppSizes.page, 24, AppSizes.page, 16),
+                AppSizes.page,
+                24,
+                AppSizes.page,
+                16,
+              ),
               child: Text('Search', style: theme.textTheme.displaySmall),
             ),
             Padding(
@@ -166,7 +175,10 @@ class _SearchScreenState extends State<SearchScreen> {
           runSpacing: 8,
           children: [
             for (final String text in _suggestions)
-              ActionChip(label: Text(text), onPressed: () => _useSuggestion(text)),
+              ActionChip(
+                label: Text(text),
+                onPressed: () => _useSuggestion(text),
+              ),
           ],
         ),
       );
@@ -183,7 +195,9 @@ class _SearchScreenState extends State<SearchScreen> {
     // 3. The request failed.
     if (_errorMessage != null) {
       return ErrorView(
-          message: _errorMessage!, onRetry: () => _search(_lastQuery));
+        message: _errorMessage!,
+        onRetry: () => _search(_lastQuery),
+      );
     }
 
     // 4. The API answered {"meals": null}, so nothing was found.
@@ -191,7 +205,8 @@ class _SearchScreenState extends State<SearchScreen> {
       return EmptyView(
         icon: Icons.search_off_rounded,
         title: 'No recipes found',
-        message: 'We could not find anything for "$_lastQuery".\n'
+        message:
+            'We could not find anything for "$_lastQuery".\n'
             'Check the spelling or try another word.',
       );
     }
@@ -199,7 +214,11 @@ class _SearchScreenState extends State<SearchScreen> {
     // 5. Show the results.
     return ListView.separated(
       padding: const EdgeInsets.fromLTRB(
-          AppSizes.page, 0, AppSizes.page, AppSizes.page),
+        AppSizes.page,
+        0,
+        AppSizes.page,
+        AppSizes.page,
+      ),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       itemCount: _results.length + 1,
       separatorBuilder: (context, index) => const SizedBox(height: 12),

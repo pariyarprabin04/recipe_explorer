@@ -10,7 +10,7 @@ class Home extends StatefulWidget {
   State<Home> createState() => _HomeState();
 }
 class _HomeState extends State<Home>{
-  TextEditingController searchController = new TextEditingController();
+  TextEditingController searchController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     var recipeName = [
@@ -20,8 +20,8 @@ class _HomeState extends State<Home>{
       " nepali",
       " allo mutter",
     ];
-    final _random = Random();
-    var recipe = recipeName[_random.nextInt(recipeName.length)];
+    final random = Random();
+    var recipe = recipeName[random.nextInt(recipeName.length)];
     return Scaffold(
       body: Stack(
         children: [
@@ -47,7 +47,7 @@ class _HomeState extends State<Home>{
                         padding: EdgeInsets.symmetric(horizontal: 8),
                         margin: EdgeInsets.symmetric(horizontal: 24, vertical: 20),
                         decoration: BoxDecoration(
-                          color: const Color.fromARGB(255, 174, 180, 183),
+                          color: Colors.deepOrange,
                           borderRadius: BorderRadius.circular(24),
                         ),
                                   

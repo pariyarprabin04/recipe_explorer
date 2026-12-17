@@ -30,10 +30,10 @@ class AboutScreen extends StatelessWidget {
                     ),
                     child: ClipOval(
                       child: Image.asset(
-                        'assets/images/logo_receipe.png',
+                        AppInfo.photoPath,
                         width: 128,
                         height: 128,
-                        fit: BoxFit.contain,
+                        fit: BoxFit.cover,
                       ),
                     ),
                   ),

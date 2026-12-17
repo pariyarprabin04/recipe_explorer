@@ -29,10 +29,21 @@ class _MyAppState extends State<MyApp> {
   }
 
   Future<void> _initialize() async {
-    final bool isDark = await SettingsStorage.loadDarkMode();
-    await FavoritesStorage.instance.load();
+    bool isDark = false;
+    try {
+      isDark = await SettingsStorage.loadDarkMode();
+    } on Exception catch (error) {
+      debugPrint('Unable to load theme settings: $error');
+    }
+
     if (!mounted) return;
     setState(() => _isDarkMode = isDark);
+
+    try {
+      await FavoritesStorage.instance.load();
+    } on Exception catch (error) {
+      debugPrint('Unable to load favorite recipes: $error');
+    }
   }
 
   void _toggleTheme() {

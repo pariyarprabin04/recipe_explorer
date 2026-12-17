@@ -17,7 +17,7 @@ class AppInfo {
   static const String course = 'Mobile App Design (Flutter), 2026-2';
 
   /// Put your own photo in assets/images/ and change this path.
-  static const String photoPath = 'assets/images/profile_placeholder.png';
+  static const String photoPath = 'assets/images/20251128_151756.jpg';
 
   static const String version = '1.0.0';
 }

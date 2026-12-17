@@ -85,8 +85,12 @@ class _MealListScreenState extends State<MealListScreen> {
         children: [
           // Big title, e.g. "CATEGORY / Seafood / 24 recipes"
           Padding(
-            padding:
-                const EdgeInsets.fromLTRB(AppSizes.page, 0, AppSizes.page, 16),
+            padding: const EdgeInsets.fromLTRB(
+              AppSizes.page,
+              0,
+              AppSizes.page,
+              16,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -134,7 +138,11 @@ class _MealListScreenState extends State<MealListScreen> {
       onRefresh: _loadMeals,
       child: ListView.separated(
         padding: const EdgeInsets.fromLTRB(
-            AppSizes.page, 0, AppSizes.page, AppSizes.page),
+          AppSizes.page,
+          0,
+          AppSizes.page,
+          AppSizes.page,
+        ),
         itemCount: _meals.length,
         separatorBuilder: (context, index) => const SizedBox(height: 12),
         itemBuilder: (context, index) {

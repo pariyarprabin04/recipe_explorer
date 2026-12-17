@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 
-/// The app's color palette. Change [brand] to give the whole app a new color.
 class AppColors {
-  // Main brand color: a warm "paprika" orange-red.
-  static const Color brand = Color(0xFFC4532F);
-  static const Color brandLight = Color(0xFFE5825F); // used in dark mode
+  static const Color brand = Colors.deepOrange;
+  static const Color brandLight = Colors.deepOrange;
 
   // Light mode
-  static const Color cream = Color(0xFFFAF6F0); // page background
+  static const Color cream = Color(0xFFFAF6F0);
   static const Color card = Color(0xFFFFFFFF);
-  static const Color ink = Color(0xFF221C18); // main text
-  static const Color muted = Color(0xFF857A71); // secondary text
+  static const Color ink = Color(0xFF221C18);
+  static const Color muted = Color(0xFF857A71);
 
   // Dark mode
   static const Color night = Color(0xFF15110F);
@@ -18,7 +16,6 @@ class AppColors {
   static const Color nightInk = Color(0xFFF4EEE8);
   static const Color nightMuted = Color(0xFFA89D94);
 
-  /// Soft background tints for the category cards.
   static const List<Color> tints = [
     Color(0xFFF6E3D7),
     Color(0xFFE8EEDC),
@@ -43,7 +40,7 @@ class AppTheme {
 
   static ThemeData _build(Brightness brightness) {
     final bool isDark = brightness == Brightness.dark;
-    final Color background = isDark ? AppColors.night : AppColors.cream;
+    final Color background = isDark ? Colors.deepOrange : AppColors.cream;
     final Color surface = isDark ? AppColors.nightCard : AppColors.card;
     final Color text = isDark ? AppColors.nightInk : AppColors.ink;
     final Color muted = isDark ? AppColors.nightMuted : AppColors.muted;
@@ -90,8 +87,8 @@ class AppTheme {
       scaffoldBackgroundColor: background,
       textTheme: textTheme,
       appBarTheme: AppBarTheme(
-        backgroundColor: background,
-        surfaceTintColor: Colors.transparent,
+        backgroundColor: Colors.deepOrange,
+        surfaceTintColor:  const Color.fromARGB(255, 113, 101, 97),
         foregroundColor: text,
         elevation: 0,
         centerTitle: false,
@@ -161,7 +158,7 @@ class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: isDark ? AppColors.nightInk : AppColors.ink,
+        backgroundColor: isDark ? Colors.deepOrange : AppColors.ink,
         contentTextStyle: TextStyle(color: isDark ? AppColors.ink : Colors.white),
         shape:
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
